@@ -5,17 +5,17 @@ export function PageSpeed({ pageSpeed }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center justify-between gap-2">
-          <h2>PageSpeed</h2>
-          {pageSpeed?.isSample && <Badge variant="outline">Sample data</Badge>}
-        </CardTitle>
+        <CardTitle><h2>PageSpeed</h2></CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {pageSpeed ? (
           <>
-            <p className="text-muted-foreground">
-              <span className="text-2xl font-semibold tracking-tight text-foreground">{pageSpeed.score}</span> / 100
-            </p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-muted-foreground">
+                <span className="text-2xl font-semibold tracking-tight text-foreground">{pageSpeed.score}</span> / 100
+              </p>
+              {pageSpeed.isSample && <Badge variant="outline">Sample data</Badge>}
+            </div>
             <dl className="space-y-2">
               {pageSpeed.metrics.map(({ name, value }) => (
                 <div key={name} className="flex justify-between gap-4">
