@@ -6,6 +6,8 @@ Website audits on a schedule, with AI suggestions on what to fix.
 
 The backend runs on a free server that sleeps when nobody uses it. The first visit can take up to a minute.
 
+To try a paid plan, use Stripe's test card `4242 4242 4242 4242` with any future date and any CVC. Payments are in test mode, so no money is charged.
+
 ## Run locally
 
 Needs Node.js 22.9 or newer.
