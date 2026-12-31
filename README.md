@@ -72,6 +72,11 @@ Emails are mocked: they are printed in the backend terminal. The app sends three
 - an alert when a scheduled audit fails (once, until the website works again)
 - an alert when a payment fails
 
+## More
+
+- [DECISIONS.md](DECISIONS.md): what was built, why, and how it works
+- [SECURITY.md](SECURITY.md): protections and known gaps
+
 ## Checks
 
 - Backend: `npm run lint` and `npm test`
