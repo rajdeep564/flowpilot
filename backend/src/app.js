@@ -8,6 +8,8 @@ import routes from './routes/index.js';
 
 const app = express();
 
+app.set('trust proxy', env.trustedProxies);
+
 app.use(helmet());
 app.use(cors({ origin: env.clientUrl, credentials: true }));
 // Stripe signs the exact bytes it sends, so this route needs the unparsed body.
