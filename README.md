@@ -2,6 +2,10 @@
 
 Website audits on a schedule, with AI suggestions on what to fix.
 
+**Live demo:** https://flowpilot-seven-henna.vercel.app
+
+The backend runs on a free server that sleeps when nobody uses it. The first visit can take up to a minute.
+
 ## Run locally
 
 Needs Node.js 22.9 or newer.
@@ -71,6 +75,13 @@ Emails are mocked: they are printed in the backend terminal. The app sends three
 - a password reset link
 - an alert when a scheduled audit fails (once, until the website works again)
 - an alert when a payment fails
+
+## Hosting
+
+- **Backend on Render:** New > Blueprint > this repo. The settings are in `render.yaml`, and Render asks for the keys.
+- **Frontend on Vercel:** import this repo with `frontend` as the root directory. `frontend/vercel.json` sends `/api` to the backend, so change the address there for your own copy.
+- **Database:** allow `0.0.0.0/0` in Atlas under Network Access, because Render's free servers have no fixed address.
+- **Stripe:** add a webhook to `https://<backend>/api/billing/webhook` with the events listed in `billing.service.js`, and use its secret as `STRIPE_WEBHOOK_SECRET`.
 
 ## More
 

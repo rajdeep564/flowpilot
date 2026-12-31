@@ -39,7 +39,7 @@ Users choose which addresses our server visits, so this is the riskiest part.
 - **Reset links appear in the server log,** because email is mocked. Anyone who can read the log could use one. Real email must replace the mock before real users sign up.
 - **Email addresses are not verified,** and signup shows whether an email already has an account.
 - **An access token works for up to 15 minutes after logout.** Only the refresh token is revoked.
-- **Rate limits are kept in memory and count per IP address.** They reset when the server restarts, and there is no lock on a single account that is attacked from many addresses.
+- **Rate limits are kept in memory and count per IP address.** They reset when the server restarts, and there is no lock on a single account that is attacked from many addresses. On the live site, visitors come through Vercel. Someone who calls the Render address directly can fake their IP address and avoid these limits.
 - **There is no two-factor login,** and admin actions are not logged.
 - **Disabling a user does not cancel their subscription.** It must be cancelled in Stripe.
 - **If every retry of a webhook fails,** the plan stays outdated until the user changes or manages their plan. A daily check against Stripe would fix this.
