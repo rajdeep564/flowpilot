@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { assertPublicUrl, isPublicAddress, SiteError } from '../src/integrations/httpClient.js';
+import { analyzeSafely } from '../src/services/audit/analyzeSafely.js';
 import { crawlSite } from '../src/services/audit/crawler.js';
 import { buildReport } from '../src/services/audit/scoring.js';
 
@@ -96,4 +97,19 @@ test('one unreachable internal page does not fail the audit', async () => {
   });
   const site = await crawlSite(HOME, fetchPage);
   assert.equal(site.brokenLinks.length, 1);
+});
+
+test('a page built to freeze the parser is stopped, and the server keeps answering', async () => {
+  const body = `<html><body>${'<div>'.repeat(200_000)}`;
+  let ticks = 0;
+  const timer = setInterval(() => { ticks += 1; }, 50);
+  const startedAt = Date.now();
+  await assert.rejects(
+    analyzeSafely({ url: 'https://site.test/', status: 200, responseTimeMs: 1, sizeBytes: 1, body }),
+    /too complex/,
+  );
+  clearInterval(timer);
+  const elapsed = Date.now() - startedAt;
+  assert.ok(elapsed < 8000, `stopped after ${elapsed} ms`);
+  assert.ok(ticks > elapsed / 50 / 2, 'the main thread was blocked');
 });

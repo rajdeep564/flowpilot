@@ -1,7 +1,7 @@
 import robotsParser from 'robots-parser';
 import { CRAWL_MAX_INTERNAL_PAGES, CRAWLER_USER_AGENT } from '../../config/constants.js';
 import { fetchUrl, isTemporaryStatus, SiteError } from '../../integrations/httpClient.js';
-import { analyzePage, findInternalLinks } from './analyzePage.js';
+import { analyzeSafely } from './analyzeSafely.js';
 
 const isHtml = ({ contentType }) => /html/i.test(contentType);
 const originOf = (url) => new URL(url).origin;
@@ -52,7 +52,9 @@ async function crawlInternalPages(links, homeOrigin, robots, fetchPage) {
         robots.isAllowed(response.url) &&
         !pages.some((page) => page.url === response.url)
       ) {
-        pages.push(analyzePage(response));
+        // A page that cannot be analyzed is left out. Its link still works.
+        const analysis = await analyzeSafely(response).catch(() => null);
+        if (analysis) pages.push(analysis.page);
       }
     } catch (error) {
       if (!(error instanceof SiteError)) throw error;
@@ -86,7 +88,8 @@ export async function crawlSite(startUrl, fetchPage = fetchUrl) {
     if (!robots.isAllowed(home.url)) throw notAllowed;
   }
 
-  const links = findInternalLinks(home.body, home.url)
+  const homeAnalysis = await analyzeSafely(home);
+  const links = homeAnalysis.links
     .filter(robots.isAllowed)
     .slice(0, CRAWL_MAX_INTERNAL_PAGES);
   const internal = await crawlInternalPages(links, homeOrigin, robots, fetchPage);
@@ -98,6 +101,6 @@ export async function crawlSite(startUrl, fetchPage = fetchUrl) {
     hasSitemap: await hasSitemap(robots.sitemapUrl, fetchPage),
     linksChecked: links.length,
     brokenLinks: internal.brokenLinks,
-    pages: [analyzePage(home), ...internal.pages.filter((page) => page.url !== home.url)],
+    pages: [homeAnalysis.page, ...internal.pages.filter((page) => page.url !== home.url)],
   };
 }

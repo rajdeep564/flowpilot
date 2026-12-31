@@ -70,4 +70,6 @@ export const CRAWLER_USER_AGENT = 'FlowPilotBot/1.0 (website audit)';
 export const CRAWL_TIMEOUT_MS = 10 * 1000;
 export const CRAWL_MAX_BYTES = 3 * 1024 * 1024;
 export const CRAWL_MAX_INTERNAL_PAGES = 5;
+export const ANALYSIS_TIMEOUT_MS = 5 * 1000;
+export const ANALYSIS_MAX_MEMORY_MB = 128;
 export const PAGESPEED_TIMEOUT_MS = MINUTE;
